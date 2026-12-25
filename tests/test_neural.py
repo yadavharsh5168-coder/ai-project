@@ -17,3 +17,14 @@ class TestActivations(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+from ai_toolkit.neural.losses import MSELoss, BinaryCrossEntropyLoss
+
+
+class TestLosses(unittest.TestCase):
+    def test_losses(self):
+        mse = MSELoss()
+        self.assertAlmostEqual(mse.forward([2.0], [0.0]), 4.0)
+        bce = BinaryCrossEntropyLoss()
+        self.assertLess(bce.forward([0.99], [1.0]), 0.05)
