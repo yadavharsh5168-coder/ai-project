@@ -23,3 +23,13 @@ class TestVectorizer(unittest.TestCase):
         mat = cv.fit_transform(["ai is fun", "ai is fast"])
         self.assertEqual(len(mat), 2)
         self.assertEqual(len(mat[0]), 4)
+
+
+from ai_toolkit.nlp.vectorizer import TfidfVectorizer
+
+
+class TestTfidf(unittest.TestCase):
+    def test_tfidf(self):
+        tv = TfidfVectorizer()
+        mat = tv.fit_transform(["machine learning", "deep learning"])
+        self.assertAlmostEqual(sum(x * x for x in mat[0]), 1.0)
