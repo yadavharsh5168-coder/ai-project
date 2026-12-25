@@ -12,3 +12,14 @@ class TestLogisticRegression(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+from ai_toolkit.linear_models.classification import Perceptron
+
+
+class TestPerceptron(unittest.TestCase):
+    def test_and_gate(self):
+        X = [[0, 0], [0, 1], [1, 0], [1, 1]]
+        y = [0, 0, 0, 1]
+        p = Perceptron(lr=0.1, epochs=50).fit(X, y)
+        self.assertEqual(p.predict(X), y)
