@@ -61,3 +61,15 @@ class TestDense(unittest.TestCase):
         self.assertEqual(len(out), 2)
         dx = layer.backward([1.0, -1.0])
         self.assertEqual(len(dx), 3)
+
+
+from ai_toolkit.neural.model import Sequential
+
+
+class TestSequential(unittest.TestCase):
+    def test_fit_linear_mapping(self):
+        net = Sequential([Dense(1, 1, seed=1)])
+        X = [[1.0], [2.0], [3.0]]
+        y = [[2.0], [4.0], [6.0]]
+        hist = net.fit(X, y, MSELoss(), SGD(lr=0.05), epochs=100)
+        self.assertLess(hist[-1], hist[0])
