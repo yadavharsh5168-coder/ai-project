@@ -12,3 +12,14 @@ class TestNLP(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+from ai_toolkit.nlp.vectorizer import CountVectorizer
+
+
+class TestVectorizer(unittest.TestCase):
+    def test_count_vectorizer(self):
+        cv = CountVectorizer()
+        mat = cv.fit_transform(["ai is fun", "ai is fast"])
+        self.assertEqual(len(mat), 2)
+        self.assertEqual(len(mat[0]), 4)
