@@ -11,3 +11,14 @@ class TestCriteria(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+from ai_toolkit.trees.decision_tree import DecisionTreeClassifier
+
+
+class TestDecisionTree(unittest.TestCase):
+    def test_or_gate(self):
+        X = [[0, 0], [0, 1], [1, 0], [1, 1]]
+        y = [0, 1, 1, 1]
+        dt = DecisionTreeClassifier(max_depth=3).fit(X, y)
+        self.assertEqual(dt.predict(X), y)
