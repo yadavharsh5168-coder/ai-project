@@ -45,3 +45,14 @@ class TestNaiveBayes(unittest.TestCase):
         y = [1, 1, 0, 0]
         nb = MultinomialNB().fit(X, y)
         self.assertEqual(nb.predict(cv.transform(["free prize", "project meeting"])), [1, 0])
+
+
+from ai_toolkit.nlp.sentiment import SentimentAnalyzer
+
+
+class TestSentiment(unittest.TestCase):
+    def test_sentiment(self):
+        sa = SentimentAnalyzer()
+        self.assertEqual(sa.predict("This toolkit is amazing and fast"), "positive")
+        self.assertEqual(sa.predict("Terrible and broken"), "negative")
+        self.assertEqual(sa.predict("The table is wooden"), "neutral")
