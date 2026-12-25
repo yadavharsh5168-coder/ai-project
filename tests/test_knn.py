@@ -12,3 +12,14 @@ class TestKNN(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+from ai_toolkit.neighbors.knn import KNeighborsRegressor
+
+
+class TestKNNReg(unittest.TestCase):
+    def test_regressor(self):
+        X = [[0.0], [2.0], [4.0]]
+        y = [0.0, 2.0, 4.0]
+        reg = KNeighborsRegressor(n_neighbors=2).fit(X, y)
+        self.assertAlmostEqual(reg.predict([[1.0]])[0], 1.0)
