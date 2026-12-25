@@ -13,3 +13,14 @@ class TestLinearRegression(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+from ai_toolkit.linear_models.regression import Ridge
+
+
+class TestRidge(unittest.TestCase):
+    def test_ridge(self):
+        X = [[1.0], [2.0], [3.0]]
+        y = [2.0, 4.0, 6.0]
+        m = Ridge(alpha=0.01, lr=0.05, epochs=500).fit(X, y)
+        self.assertAlmostEqual(m.predict([[4.0]])[0], 8.0, delta=0.5)
