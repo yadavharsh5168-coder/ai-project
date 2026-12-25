@@ -57,3 +57,33 @@ class Ridge(BaseEstimator):
 
     def predict(self, X):
         return [dot(xi, self.weights_) + self.bias_ for xi in X]
+
+
+class Lasso(BaseEstimator):
+    def __init__(self, alpha=0.1, lr=0.01, epochs=1000):
+        self.alpha = alpha
+        self.lr = lr
+        self.epochs = epochs
+
+    def fit(self, X, y):
+        n = len(X)
+        d = len(X[0])
+        self.weights_ = [0.0] * d
+        self.bias_ = 0.0
+        for _ in range(self.epochs):
+            dw = [0.0] * d
+            db = 0.0
+            for xi, yi in zip(X, y):
+                err = (dot(xi, self.weights_) + self.bias_) - yi
+                for j in range(d):
+                    dw[j] += err * xi[j]
+                db += err
+            for j in range(d):
+                sign = 1.0 if self.weights_[j] > 0 else (-1.0 if self.weights_[j] < 0 else 0.0)
+                grad = (2.0 / n) * dw[j] + self.alpha * sign
+                self.weights_[j] -= self.lr * grad
+            self.bias_ -= self.lr * (2.0 / n) * db
+        return self
+
+    def predict(self, X):
+        return [dot(xi, self.weights_) + self.bias_ for xi in X]
