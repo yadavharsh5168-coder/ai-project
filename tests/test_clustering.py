@@ -23,3 +23,14 @@ class TestSilhouette(unittest.TestCase):
         X = [[0, 0], [0, 1], [10, 10], [10, 11]]
         labels = [0, 0, 1, 1]
         self.assertGreater(silhouette_score(X, labels), 0.8)
+
+
+from ai_toolkit.clustering.dbscan import DBSCAN
+
+
+class TestDBSCAN(unittest.TestCase):
+    def test_dbscan(self):
+        X = [[0, 0], [0.1, 0], [0, 0.1], [10, 10], [10.1, 10], [10, 10.1], [50, 50]]
+        db = DBSCAN(eps=0.5, min_samples=3).fit(X)
+        self.assertEqual(db.labels_[-1], -1)
+        self.assertEqual(len(set(db.labels_) - {-1}), 2)
