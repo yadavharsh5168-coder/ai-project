@@ -33,3 +33,15 @@ class TestTfidf(unittest.TestCase):
         tv = TfidfVectorizer()
         mat = tv.fit_transform(["machine learning", "deep learning"])
         self.assertAlmostEqual(sum(x * x for x in mat[0]), 1.0)
+
+
+from ai_toolkit.nlp.naive_bayes import MultinomialNB
+
+
+class TestNaiveBayes(unittest.TestCase):
+    def test_nb(self):
+        cv = CountVectorizer()
+        X = cv.fit_transform(["win free prize", "free money now", "meeting at noon", "project update"])
+        y = [1, 1, 0, 0]
+        nb = MultinomialNB().fit(X, y)
+        self.assertEqual(nb.predict(cv.transform(["free prize", "project meeting"])), [1, 0])
