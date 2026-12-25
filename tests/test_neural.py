@@ -28,3 +28,24 @@ class TestLosses(unittest.TestCase):
         self.assertAlmostEqual(mse.forward([2.0], [0.0]), 4.0)
         bce = BinaryCrossEntropyLoss()
         self.assertLess(bce.forward([0.99], [1.0]), 0.05)
+
+
+from ai_toolkit.neural.optimizers import SGD, Adam
+
+
+class _DummyLayer:
+    def __init__(self):
+        self.W = [[1.0]]
+        self.b = [0.0]
+        self.dW = [[2.0]]
+        self.db = [1.0]
+
+
+class TestOptimizers(unittest.TestCase):
+    def test_sgd_and_adam(self):
+        l1 = _DummyLayer()
+        SGD(lr=0.1).step([l1])
+        self.assertAlmostEqual(l1.W[0][0], 0.8)
+        l2 = _DummyLayer()
+        Adam(lr=0.1).step([l2])
+        self.assertLess(l2.W[0][0], 1.0)
