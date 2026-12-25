@@ -13,3 +13,16 @@ from ai_toolkit import (
     preprocessing,
     trees,
 )
+
+__all__ = [
+    "__version__",
+    "clustering",
+    "datasets",
+    "linear_models",
+    "metrics",
+    "neighbors",
+    "neural",
+    "nlp",
+    "preprocessing",
+    "trees",
+]
