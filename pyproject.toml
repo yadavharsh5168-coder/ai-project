@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ai-project-toolkit"
-version = "0.0.1"
+version = "0.1.0"
 description = "Pure-Python AI/ML toolkit and mini-projects"
 readme = "README.md"
 requires-python = ">=3.9"
