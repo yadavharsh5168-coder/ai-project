@@ -1,0 +1,18 @@
+[
+  {
+    "q": "How do I install ai-toolkit?",
+    "a": "Clone the repo and run python -m ai_toolkit.cli --demo."
+  },
+  {
+    "q": "What dependencies are required?",
+    "a": "None! The core library uses only the Python standard library."
+  },
+  {
+    "q": "How do I run unit tests?",
+    "a": "Run python -m unittest discover -s tests."
+  },
+  {
+    "q": "Does it support neural networks?",
+    "a": "Yes, ai_toolkit.neural provides Dense, Sequential, SGD, and Adam."
+  }
+]
