@@ -13,3 +13,13 @@ class TestClustering(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+from ai_toolkit.clustering.evaluation import silhouette_score
+
+
+class TestSilhouette(unittest.TestCase):
+    def test_silhouette(self):
+        X = [[0, 0], [0, 1], [10, 10], [10, 11]]
+        labels = [0, 0, 1, 1]
+        self.assertGreater(silhouette_score(X, labels), 0.8)
