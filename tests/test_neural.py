@@ -49,3 +49,15 @@ class TestOptimizers(unittest.TestCase):
         l2 = _DummyLayer()
         Adam(lr=0.1).step([l2])
         self.assertLess(l2.W[0][0], 1.0)
+
+
+from ai_toolkit.neural.layers import Dense
+
+
+class TestDense(unittest.TestCase):
+    def test_dense_shapes(self):
+        layer = Dense(3, 2, seed=0)
+        out = layer.forward([1.0, 2.0, 3.0])
+        self.assertEqual(len(out), 2)
+        dx = layer.backward([1.0, -1.0])
+        self.assertEqual(len(dx), 3)
